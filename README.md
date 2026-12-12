@@ -4,7 +4,7 @@ A modular birthday and anniversary greeting system that runs on a cron schedule 
 
 ## Features
 
-- ⏰ Runs daily at 9 AM Philippine Time via GitHub Actions cron
+- ⏰ Runs daily at 3 AM Philippine Time via GitHub Actions cron
 - 🎂 Sends personalized birthday greeting emails
 - 💍 Sends wedding anniversary greeting emails
 - 🖼️ Includes profile pictures in emails
@@ -239,16 +239,17 @@ Accepted image URL formats in manifest values (all normalized automatically):
 
 ## Cron Schedule
 
-The workflow runs at **9 AM Philippine Time** every day:
+The workflow runs at **3 AM Philippine Time** every day:
 
 ```YAML
-- cron: '0 1 * * *' # 1 AM UTC = 9 AM PH (UTC+8)
+- cron: '7 19 * * *' # 7:07 PM UTC = 3:07 AM PH (UTC+8), daily
 ```
 
 To adjust:
 
-- **9 AM PH = 1 AM UTC** (current setting)
-- Edit `.github/workflows/occassion-greeter.yml` if needed
+- **3 AM PH = 7 PM UTC** (current setting; `:07` avoids the top-of-hour GitHub schedule queue)
+- Edit `.github/workflows/occasion-greeter.yml` if needed
+- GitHub scheduled runs are best-effort and can start minutes to hours late; the cron time cannot guarantee delivery exactly at 3 AM
 
 ## Date Format
 

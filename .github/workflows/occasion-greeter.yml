@@ -2,7 +2,7 @@ name: Birthday & Anniversary Greeter (Bun/TS)
 
 on:
   schedule:
-    - cron: '0 17 1-31/2 * *' # 1 AM PHT (UTC+8) = 5 PM UTC, odd-numbered dates only
+    - cron: '7 19 * * *' # 3:07 AM PHT (UTC+8) = 7:07 PM UTC, daily; :07 avoids the top-of-hour GitHub schedule queue
   workflow_dispatch: # Allow manual trigger
 
 jobs:

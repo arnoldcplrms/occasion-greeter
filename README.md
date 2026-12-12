@@ -239,12 +239,10 @@ Accepted image URL formats in manifest values (all normalized automatically):
 
 ## Cron Schedule
 
-The workflow runs at **3 AM Philippine Time on odd-numbered dates only**. GitHub cron is in UTC, and 3 AM PHT is the previous UTC day, so the day fields below are the UTC dates that land on odd PHT dates:
+The workflow runs at **3 AM Philippine Time on odd-numbered dates only**. GitHub cron is in UTC, so one daily entry fires at 7:07 PM UTC (= 3:07 AM PHT), and `scripts/index.ts` exits immediately on even PHT dates:
 
 ```YAML
-- cron: '7 19 2-30/2 * *' # UTC even days 2-30 -> PHT odd dates 3-31 (and the 1st when prev. month has 28/30 days)
-- cron: '7 19 31 * *' # UTC 31st -> PHT 1st of next month (31-day months)
-- cron: '7 19 29 2 *' # UTC Feb 29 (leap years only) -> PHT Mar 1
+- cron: '7 19 * * *' # 3:07 AM PHT daily; script skips even PHT dates
 ```
 
 To adjust:

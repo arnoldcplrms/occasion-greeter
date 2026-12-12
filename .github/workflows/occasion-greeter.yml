@@ -2,11 +2,7 @@ name: Birthday & Anniversary Greeter (Bun/TS)
 
 on:
   schedule:
-    # 3:07 AM PHT (UTC+8) on odd-numbered PHT dates only = 7:07 PM UTC on the previous UTC day;
-    # :07 avoids the top-of-hour GitHub schedule queue
-    - cron: '7 19 2-30/2 * *' # UTC even days 2-30 -> PHT odd dates 3-31 (and the 1st when prev. month has 28/30 days)
-    - cron: '7 19 31 * *' # UTC 31st -> PHT 1st of next month (31-day months)
-    - cron: '7 19 29 2 *' # UTC Feb 29 (leap years only) -> PHT Mar 1
+    - cron: '7 19 * * *' # 3:07 AM PHT (UTC+8) daily; script skips even PHT dates, so emails only on odd dates; :07 avoids top-of-hour queue
   workflow_dispatch: # Allow manual trigger
 
 jobs:

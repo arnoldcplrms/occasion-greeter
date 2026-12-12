@@ -25,11 +25,17 @@ import { getManifest } from '../lib/extract-manifest';
     const occasionsData = await loadOccasionsData();
     console.log(`✓ Loaded ${occasionsData.length} occasions`);
 
-    // Send monthly summary on the 1st of the month
     const now = new Date();
     const phTime = new Date(
       now.toLocaleString('en-US', { timeZone: 'Asia/Manila' })
     );
+    // ponytail: single daily cron + this guard = odd PHT dates only, instead of
+    // multiple UTC day-of-month expressions; move parity into cron if Actions minutes matter
+    if (phTime.getDate() % 2 === 0) {
+      console.log(`✓ Skipping even PHT date (${phTime.getDate()}), odd dates only`);
+      return;
+    }
+    // Send monthly summary on the 1st of the month
     if (phTime.getDate() === 1) {
       console.log('📅 First day of the month — sending monthly summary...');
       const { occasions, month } = findOccasionsThisMonth(occasionsData);
